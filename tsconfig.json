@@ -14,12 +14,13 @@
     "target": "ES2022",
     "module": "preserve",
     "paths": {
-      "@common/*": ["./src/app/common/*"],
-      "@shared/*": ["./src/app/shared/*"],
-      "@core/*": ["./src/app/core/*"],
+      "@common/*": ["./src/lib/common/*"],
+      "@shared/*": ["./src/lib/shared/*"],
+      "@core/*": ["./src/lib/core/*"],
       "@modules/*": ["./src/app/modules/*"],
       "@ui/*": ["./src/app/ui/*"],
-      "@env/*": ["./src/environments/*"]
+      "@env/*": ["./src/environments/*"],
+      "@sng/*": ["./src/lib/sng-ui/*"]
     }
   },
   "angularCompilerOptions": {

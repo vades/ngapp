@@ -1,8 +1,9 @@
 import { Component } from '@angular/core';
+import { SngButton } from '@sng/button/sng-button';
 
 @Component({
   selector: 'app-index',
-  imports: [],
+  imports: [SngButton],
   templateUrl: './index.html',
   styleUrl: './index.css',
 })
