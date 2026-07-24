@@ -1,34 +1,28 @@
-<!-- Collapse modes -->
-<sng-layout-sidebar-provider [defaultOpen]="true">
-  <sng-layout-sidebar side="left" collapsible="icon">
-    <sng-layout-sidebar-header>
-      <div class="flex items-center gap-2">
-        <!-- Hide text when collapsed -->
-        <span class="group-data-[collapsible=icon]:hidden">Dashboard</span>
-      </div>
-    </sng-layout-sidebar-header>
-    <sng-layout-sidebar-content>
-      <sng-layout-sidebar-group>
-        <sng-layout-sidebar-group-content>
-          <sng-layout-sidebar-menu>
-            <sng-layout-sidebar-menu-item>
-              <sng-layout-sidebar-menu-button routerLink="/home">
-                <span>Home</span>
-              </sng-layout-sidebar-menu-button>
-              <sng-layout-sidebar-menu-button routerLink="/contents">
-                <span>Contents</span>
-              </sng-layout-sidebar-menu-button>
-            </sng-layout-sidebar-menu-item>
-            <!-- More items... -->
-          </sng-layout-sidebar-menu>
-        </sng-layout-sidebar-group-content>
-      </sng-layout-sidebar-group>
-    </sng-layout-sidebar-content>
-    <!-- Rail for edge-click toggle -->
-    <sng-layout-sidebar-rail />
-  </sng-layout-sidebar>
-  <sng-layout-sidebar-inset>
-    <sng-layout-sidebar-trigger></sng-layout-sidebar-trigger> Home
-    <main><router-outlet /></main>
-  </sng-layout-sidebar-inset>
-</sng-layout-sidebar-provider>
+<div class="flex flex-col h-screen justify-between">
+  <header class="bg-gray-300">
+    <section class="container mx-auto flex gap-4 py-4 justify-between">
+      <div>{{ env.appName }}</div>
+      <div>?</div>
+    </section>
+  </header>
+
+  <div class="flex flex-1 overflow-hidden container mx-auto my-4">
+    <aside class="w-1/5 shrink-0">
+      <ul>
+        <li>Menu 1</li>
+        <li>Menu 2</li>
+        <li>Menu 3</li>
+      </ul>
+    </aside>
+
+    <main class="flex-1 overflow-auto">
+      <section class="mx-auto">
+        <router-outlet />
+      </section>
+    </main>
+  </div>
+
+  <section class="bg-gray-200 flex items-center justify-center py-2">
+    <footer class="container mx-auto">Footer</footer>
+  </section>
+</div>

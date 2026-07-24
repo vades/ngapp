@@ -1,42 +1,13 @@
 import { Component, signal } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
-import {
-  SngLayoutSidebarProvider,
-  SngLayoutSidebar,
-  SngLayoutSidebarHeader,
-  SngLayoutSidebarContent,
-  SngLayoutSidebarTrigger,
-  SngLayoutSidebarInset,
-  SngLayoutSidebarGroup,
-  SngLayoutSidebarGroupContent,
-  SngLayoutSidebarMenu,
-  SngLayoutSidebarMenuItem,
-  SngLayoutSidebarMenuButton,
-  SngLayoutSidebarRail,
-  type LayoutSidebarCollapsible,
-} from '@sng/layout';
+import { environment } from '@env/environment.development';
 
 @Component({
   selector: 'app-root',
-  imports: [
-    RouterOutlet,
-    SngLayoutSidebarProvider,
-    SngLayoutSidebar,
-    SngLayoutSidebarHeader,
-    SngLayoutSidebarContent,
-    SngLayoutSidebarTrigger,
-    SngLayoutSidebarInset,
-    SngLayoutSidebarGroup,
-    SngLayoutSidebarGroupContent,
-    SngLayoutSidebarMenu,
-    SngLayoutSidebarMenuItem,
-    SngLayoutSidebarMenuButton,
-    SngLayoutSidebarRail,
-  ],
+  imports: [RouterOutlet],
   templateUrl: './app.html',
-  styleUrl: './app.css',
 })
 export class App {
+  env = environment;
   protected readonly title = signal('ngapp');
-  collapseMode = signal<LayoutSidebarCollapsible>('icon');
 }
