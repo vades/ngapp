@@ -9,4 +9,8 @@ export const MODULES_ROUTES: Routes = [
     path: 'contents',
     loadChildren: () => import('./contents/contents.routes').then((m) => m.CONTENTS_ROUTES),
   },
+  {
+    path: 'playground',
+    loadChildren: () => import('./playground/playground.routes').then((m) => m.PLAYGROUND_ROUTES),
+  },
 ];

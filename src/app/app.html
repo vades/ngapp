@@ -1,7 +1,9 @@
 <div class="flex flex-col h-screen justify-between">
   <header class="bg-gray-300">
     <section class="container mx-auto flex gap-4 py-4 justify-between">
-      <div>{{ env.appName }}</div>
+      <div>
+        <a [routerLink]="['/']" routerLinkActive="router-link-active">{{ env.appName }}</a>
+      </div>
       <div>?</div>
     </section>
   </header>
@@ -9,7 +11,12 @@
   <div class="flex flex-1 overflow-hidden container mx-auto my-4">
     <aside class="w-1/5 shrink-0">
       <ul>
-        <li>Menu 1</li>
+        <li><strong>PLAYGROUND</strong></li>
+        <li>
+          <a [routerLink]="['/playground/signals']" routerLinkActive="router-link-active"
+            >Signals</a
+          >
+        </li>
         <li>Menu 2</li>
         <li>Menu 3</li>
       </ul>
