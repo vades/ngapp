@@ -1,1 +1,10 @@
-<p>signals-page works!</p>
+<h1>Signals</h1>
+
+<app-signals-basics-view />
+<app-signals-model-view [(searchTerm)]="query" />
+<p>Searching for: "{{ query() }}"</p>
+<ul>
+  @for (name of matchingFileNames(); track name) {
+    <li>{{ name }}</li>
+  }
+</ul>

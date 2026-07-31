@@ -1,0 +1,9 @@
+<h2>Signals models</h2>
+<input
+  class="border"
+  type="text"
+  [value]="searchTerm()"
+  (input)="onInput($event)"
+  placeholder="Search local files..."
+/>
+<button class="border" (click)="clear()">Clear</button>
