@@ -1,6 +1,8 @@
 import { Component, signal, computed, effect } from '@angular/core';
 import { SignalsBasicsView } from '@modules/playground/signals/signals-basics-view/signals-basics-view';
 import { SignalsModelView } from '@modules/playground/signals/signals-model-view/signals-model-view';
+import { ObservableToSignalView } from '@modules/playground/signals/observable-to-signal-view/observable-to-signal-view';
+import { SignalToObservableView } from '@modules/playground/signals/signal-to-observable-view/signal-to-observable-view';
 
 interface LocalFile {
   name: string;
@@ -16,7 +18,7 @@ export const initialFiles: LocalFile[] = [
 
 @Component({
   selector: 'app-signals-page',
-  imports: [SignalsBasicsView, SignalsModelView],
+  imports: [SignalsBasicsView, SignalsModelView, ObservableToSignalView, SignalToObservableView],
   templateUrl: './signals-page.html',
   styles: ``,
 })

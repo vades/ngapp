@@ -1,0 +1,9 @@
+<h1>toObservable()</h1>
+
+<input
+  class="border"
+  type="text"
+  (input)="rawQuery.set($any($event.target).value)"
+  placeholder="Type to search local files (debounced)..."
+/>
+<p>Debounced query: "{{ debouncedQuery() }}"</p>
