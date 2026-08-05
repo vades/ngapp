@@ -1,1 +1,27 @@
-<p>http-resource-view works!</p>
+<h2>http-resource-view</h2>
+<div class="container">
+  <h2>User Management</h2>
+
+  <button (click)="toggleProfile()">Switch Profile File</button>
+
+  <hr />
+
+  <!-- 1. Integrated Loading State -->
+  @if (userResource.isLoading()) {
+    <p class="loading-text">Fetching data from local storage...</p>
+  }
+  <!-- 2. Integrated Error State (Checked before value) -->
+  @else if (userResource.error()) {
+    <div class="error-box">
+      <p>Error: Could not find the file "{{ selectedFile() }}.json"</p>
+    </div>
+  }
+  <!-- 3. Integrated Value State (Only executed if no error) -->
+  @else if (userResource.value(); as user) {
+    <div class="profile-card">
+      <h3>{{ user.name }}</h3>
+      <p><strong>Role:</strong> {{ user.role }}</p>
+      <p>{{ user.bio }}</p>
+    </div>
+  }
+</div>
