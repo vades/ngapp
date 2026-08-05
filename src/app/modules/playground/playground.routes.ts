@@ -14,4 +14,9 @@ export const PLAYGROUND_ROUTES: Routes = [
     loadComponent: () =>
       import('./change-detection/change-detection-page').then((m) => m.ChangeDetectionPage),
   },
+  {
+    path: 'http-resource',
+    loadComponent: () =>
+      import('./http-resource/http-resource-page').then((m) => m.HttpResourcePage),
+  },
 ];
