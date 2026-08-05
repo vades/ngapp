@@ -9,4 +9,9 @@ export const PLAYGROUND_ROUTES: Routes = [
     path: 'signals',
     loadComponent: () => import('./signals/signals-page').then((m) => m.SignalsPage),
   },
+  {
+    path: 'change-detection',
+    loadComponent: () =>
+      import('./change-detection/change-detection-page').then((m) => m.ChangeDetectionPage),
+  },
 ];
