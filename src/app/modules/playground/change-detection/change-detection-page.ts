@@ -20,4 +20,11 @@ export class ChangeDetectionPage {
     size: 25,
     lastModified: 12589,
   };
+
+  public onSizeChange() {
+    this.fileData = {
+      ...this.fileData,
+      size: this.fileData.size + 1,
+    };
+  }
 }
