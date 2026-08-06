@@ -21,7 +21,7 @@ export class HttpResourceView {
   selectedFile = signal<string>('user-profile');
 
   // httpResource automatically re-runs whenever 'selectedFile' changes
-  userResource = httpResource(() => {
+  userResource = httpResource<UserProfile>(() => {
     const path = this.dataService.getFilePath(this.selectedFile());
     return path;
   });
