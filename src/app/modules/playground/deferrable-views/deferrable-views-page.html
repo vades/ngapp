@@ -1,2 +1,21 @@
 <h1>deferrable-views-page</h1>
-<app-deferrable-views-view />
+
+<p>Scroll down or hover to load the heavy modules.</p>
+
+<div style="height: 100vh; background: #f0f0f0; padding: 20px">
+  <h3>Section 1: Main Content (Loaded Immediately)</h3>
+  <p>This part of the UI is critical and loads instantly.</p>
+</div>
+
+<!-- DEFERRABLE VIEW STARTS HERE -->
+@defer (on viewport; on hover) {
+  <app-deferrable-views-view />
+} @placeholder (minimum 500ms) {
+  <div style="padding: 1rem; background: #eee">
+    <p>Placeholder: Move mouse here or scroll into view to load data...</p>
+  </div>
+} @loading {
+  <p>Fetching heavy data modules...</p>
+} @error {
+  <p>Failed to load data processor. Please check your connection.</p>
+}

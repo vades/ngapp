@@ -1,1 +1,10 @@
 <h2>deferrable-views-view works!</h2>
+<div style="border: 2px solid #007bff; padding: 1rem; margin-top: 1rem">
+  <h4>Data Visualizer Loaded!</h4>
+  <p>Processed {{ dataPoints.length }} local records.</p>
+  <ul>
+    @for (item of dataPoints.slice(0, 5); track item.id) {
+      <li>Record ID: {{ item.id }}</li>
+    }
+  </ul>
+</div>
