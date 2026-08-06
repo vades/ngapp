@@ -1,1 +1,16 @@
-<p>rxjs-view works!</p>
+<h2>Enterprise File Processor</h2>
+<div class="actions">
+  <p><button class="border" (click)="triggerAction('switch')">Load Latest (switchMap)</button></p>
+  <p><button class="border" (click)="triggerAction('merge')">Load All (mergeMap)</button></p>
+  <p><button class="border" (click)="triggerAction('exhaust')">Load Once (exhaustMap)</button></p>
+</div>
+
+<div class="results">
+  <h3>Live Logs:</h3>
+  <ul>
+    @for (log of logs; track log) {
+      <li>{{ log }}</li>
+    }
+  </ul>
+</div>
+<div>This is text inside</div>
