@@ -28,4 +28,9 @@ export const PLAYGROUND_ROUTES: Routes = [
     path: 'rxjs',
     loadComponent: () => import('./rxjs/rxjs-page').then((m) => m.RxjsPage),
   },
+  {
+    path: 'deferrable-views',
+    loadComponent: () =>
+      import('./deferrable-views/deferrable-views-page').then((m) => m.DeferrableViewsPage),
+  },
 ];
