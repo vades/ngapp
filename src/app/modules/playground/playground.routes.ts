@@ -24,4 +24,8 @@ export const PLAYGROUND_ROUTES: Routes = [
     loadComponent: () =>
       import('./state-management/state-management-page').then((m) => m.StateManagementPage),
   },
+  {
+    path: 'rxjs',
+    loadComponent: () => import('./rxjs/rxjs-page').then((m) => m.RxjsPage),
+  },
 ];
