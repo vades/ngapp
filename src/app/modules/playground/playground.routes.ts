@@ -19,4 +19,9 @@ export const PLAYGROUND_ROUTES: Routes = [
     loadComponent: () =>
       import('./http-resource/http-resource-page').then((m) => m.HttpResourcePage),
   },
+  {
+    path: 'state-management',
+    loadComponent: () =>
+      import('./state-management/state-management-page').then((m) => m.StateManagementPage),
+  },
 ];
