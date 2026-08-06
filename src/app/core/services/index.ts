@@ -1,2 +1,3 @@
 export * from './data-service';
 export * from './file-store-service';
+export * from './search-state-service';

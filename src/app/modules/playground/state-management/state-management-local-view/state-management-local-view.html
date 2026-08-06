@@ -1,1 +1,10 @@
-<p>state-management-local-view works!</p>
+<h2>Local query search</h2>
+<div class="local-state">
+  <input
+    (input)="search.updateQuery($any($event.target).value)"
+    placeholder="Filter local files..."
+  />
+  <p>
+    Searching for: <strong>{{ search.query }}</strong>
+  </p>
+</div>
