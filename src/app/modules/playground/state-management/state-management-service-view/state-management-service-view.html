@@ -1,1 +1,13 @@
-<p>state-management-service-view works!</p>
+<h2>Service Signal Store: Local Files</h2>
+<button class="border" (click)="store.loadLocalFiles()">Refresh Local Files</button>
+
+@if (store.isLoading()) {
+  <p>Reading local system...</p>
+} @else {
+  <ul>
+    @for (file of store.files(); track file) {
+      <li>{{ file }}</li>
+    }
+  </ul>
+  <p>Total Files found: {{ store.fileCount() }}</p>
+}
