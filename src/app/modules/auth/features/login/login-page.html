@@ -1,0 +1,8 @@
+<h2>login-page works!</h2>
+<div style="padding: 20px; border: 1px solid #ccc">
+  <h3>Login Page</h3>
+  <p><button class="border" (click)="auth.login()">Sign In</button></p>
+  <p><button class="border" (click)="auth.logout()">Sign Out</button></p>
+  <p>Status: {{ auth.isLoggedIn() ? 'Logged In' : 'Logged Out' }}</p>
+  <a href="/dashboard">Go to Dashboard (Guarded)</a>
+</div>

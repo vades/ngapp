@@ -13,4 +13,8 @@ export const MODULES_ROUTES: Routes = [
     path: 'playground',
     loadChildren: () => import('./playground/playground.routes').then((m) => m.PLAYGROUND_ROUTES),
   },
+  {
+    path: 'auth',
+    loadChildren: () => import('./auth/auth.routes').then((m) => m.AUTH_ROUTES),
+  },
 ];
