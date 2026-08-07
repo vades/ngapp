@@ -1,5 +1,5 @@
 import { Component } from '@angular/core';
-import { RxjsView } from '@modules/playground/rxjs/rxjs-view/rxjs-view';
+import { RxjsView } from './rxjs-view/rxjs-view';
 
 @Component({
   selector: 'app-rxjs-page',

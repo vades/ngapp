@@ -17,7 +17,7 @@
       "@common/*": ["./src/app/common/*"],
       "@shared/*": ["./src/app/shared/*"],
       "@core/*": ["./src/app/core/*"],
-      "@modules/*": ["./src/app/modules/*"],
+      "@features/*": ["./src/app/features/*"],
       "@ui/*": ["./src/app/ui/*"],
       "@env/*": ["./src/environments/*"],
       "@sng/*": ["./src/lib/sng-ui/*"]

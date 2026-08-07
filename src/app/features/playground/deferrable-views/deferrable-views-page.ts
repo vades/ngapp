@@ -1,5 +1,5 @@
 import { Component } from '@angular/core';
-import { DeferrableViewsView } from '@modules/playground/deferrable-views/deferrable-views-view/deferrable-views-view';
+import { DeferrableViewsView } from './deferrable-views-view/deferrable-views-view';
 
 @Component({
   selector: 'app-deferrable-views-page',

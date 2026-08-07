@@ -3,6 +3,6 @@ import { Routes } from '@angular/router';
 export const appRoutes: Routes = [
   {
     path: '',
-    loadChildren: () => import('@modules/modules.routes').then((m) => m.MODULES_ROUTES),
+    loadChildren: () => import('@features/features.routes').then((m) => m.FEATURES_ROUTES),
   },
 ];

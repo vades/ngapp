@@ -1,5 +1,5 @@
 import { Component } from '@angular/core';
-import { ChangeDetectionView } from '@modules/playground/change-detection/change-detection-view/change-detection-view';
+import { ChangeDetectionView } from './change-detection-view/change-detection-view';
 
 // We define an interface for our local file data
 export interface LocalFile {
