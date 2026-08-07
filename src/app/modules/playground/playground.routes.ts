@@ -1,9 +1,12 @@
 import { Routes } from '@angular/router';
+import { authGuard } from '@common/guards';
+import { configResolver } from '@common/resolvers';
 
 export const PLAYGROUND_ROUTES: Routes = [
   {
     path: '',
     loadComponent: () => import('./playground-page').then((m) => m.PlaygroundPage),
+    resolve: { config: configResolver },
   },
   {
     path: 'signals',
@@ -30,6 +33,7 @@ export const PLAYGROUND_ROUTES: Routes = [
   },
   {
     path: 'deferrable-views',
+    canActivate: [authGuard],
     loadComponent: () =>
       import('./deferrable-views/deferrable-views-page').then((m) => m.DeferrableViewsPage),
   },

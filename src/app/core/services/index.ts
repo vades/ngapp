@@ -3,3 +3,4 @@ export * from './file-store-service';
 export * from './search-state-service';
 export * from './file-observable-service';
 export * from './api-service';
+export * from './auth-service';
