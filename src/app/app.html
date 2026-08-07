@@ -4,7 +4,10 @@
       <div>
         <a [routerLink]="['/']" routerLinkActive="router-link-active">{{ env.appName }}</a>
       </div>
-      <div><a [routerLink]="['/auth']" routerLinkActive="router-link-active">Auth</a></div>
+      <div>
+        <a [routerLink]="['/products']" routerLinkActive="router-link-active">Products</a> |
+        <a [routerLink]="['/auth']" routerLinkActive="router-link-active">Auth</a>
+      </div>
     </section>
   </header>
 

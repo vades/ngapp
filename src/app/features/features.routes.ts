@@ -6,6 +6,10 @@ export const FEATURES_ROUTES: Routes = [
     loadChildren: () => import('./dashboard/dashboard.routes').then((m) => m.DASHBOARD_ROUTES),
   },
   {
+    path: 'products',
+    loadChildren: () => import('./products/products.routes').then((m) => m.PROUCTS_ROUTES),
+  },
+  {
     path: 'contents',
     loadChildren: () => import('./contents/contents.routes').then((m) => m.CONTENTS_ROUTES),
   },
