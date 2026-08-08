@@ -1,10 +1,11 @@
-export type AppState = {
-  data?: any;
-  item?: any;
-  dataLength?: number;
-  selectedItemId?: number | string | undefined;
+export type CoreState = {
   isLoading: boolean;
   isLoaded: boolean;
   hasError: string | null;
-  hasSuccess?: string | null;
 };
+
+// This is the helper for Child Classes
+// It forces TState to include CoreState + whatever data T holds
+export type AppState<T, TExtra = object> = CoreState & {
+  data: T[];
+} & TExtra;

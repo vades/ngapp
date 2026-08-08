@@ -1,6 +1,6 @@
 import { AppState } from '@shared/types';
 
-export type ProductState = AppState;
+//export type ProductState = AppState;
 
 export type Product = {
   id: number;
