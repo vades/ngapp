@@ -1,8 +1,9 @@
 import { Component } from '@angular/core';
+import { ProductListView } from './product-list-view/product-list-view';
 
 @Component({
   selector: 'app-product-list-page',
-  imports: [],
+  imports: [ProductListView],
   templateUrl: './product-list-page.html',
   styles: ``,
 })

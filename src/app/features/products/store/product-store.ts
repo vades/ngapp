@@ -17,6 +17,7 @@ export class ProductStore extends BaseStore<ProductState> {
 
   protected readonly initialState: ProductState = {
     data: [],
+    item: null,
     isLoading: false,
     isLoaded: false,
     hasError: null,
@@ -26,7 +27,46 @@ export class ProductStore extends BaseStore<ProductState> {
 
   readonly state = signalState<ProductState>(this.initialState);
 
-  async loadProducts() {
+  async loadAll() {
+    if (this.state.data().length === 0) {
+      this.setIsLoading();
+    } else {
+      // Just toggle the spinner flag without resetting isLoaded
+      patchState(this.state, { isLoading: true });
+    }
+
+    try {
+      const data = await lastValueFrom(this.apiService.get<Product[]>('products'));
+
+      // Patch both base and custom properties at once
+      patchState(this.state, {
+        data: data,
+      });
+
+      this.setIsLoaded();
+    } catch (e) {
+      this.setHasError('Failed to load products');
+    }
+  }
+
+  async loadById(id: number) {
+    this.setIsLoading();
+
+    try {
+      const item = await lastValueFrom(this.apiService.get<Product>('products', id));
+
+      // Patch both base and custom properties at once
+      patchState(this.state, {
+        item: item,
+      });
+
+      this.setIsLoaded();
+    } catch (e) {
+      this.setHasError('Failed to load products');
+    }
+  }
+
+  async getOne(id: number) {
     this.setIsLoading();
 
     try {
@@ -43,7 +83,7 @@ export class ProductStore extends BaseStore<ProductState> {
     }
   }
 
-  async createProduct(product: NewProduct) {
+  async create(product: NewProduct) {
     this.setIsLoading();
     try {
       const newProduct = await lastValueFrom(this.apiService.post<Product>('products', product));
@@ -57,7 +97,7 @@ export class ProductStore extends BaseStore<ProductState> {
     }
   }
 
-  async updateProduct(product: Product) {
+  async update(product: Product) {
     this.setIsLoading();
 
     try {

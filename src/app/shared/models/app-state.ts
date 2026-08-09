@@ -8,4 +8,5 @@ export type CoreState = {
 // It forces TState to include CoreState + whatever data T holds
 export type AppState<T, TExtra = object> = CoreState & {
   data: T[];
+  item: T | null;
 } & TExtra;
