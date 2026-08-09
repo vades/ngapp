@@ -12,6 +12,8 @@ type ProductState = AppState<Product, ProductExtra>;
 export class ProductService extends StateService<ProductState> {
   private apiService = inject(ApiService);
 
+  protected readonly apiPathKey = 'products';
+
   protected readonly initialState: ProductState = {
     data: [],
     isLoading: false,
@@ -27,7 +29,7 @@ export class ProductService extends StateService<ProductState> {
     this.setIsLoading();
 
     try {
-      const products = await lastValueFrom(this.apiService.get('/products'));
+      const products = await lastValueFrom(this.apiService.get<Product[]>(this.buildUrl()));
 
       // Patch both base and custom properties at once
       patchState(this.state, {
@@ -43,7 +45,9 @@ export class ProductService extends StateService<ProductState> {
   async createProduct(product: NewProduct) {
     this.setIsLoading();
     try {
-      const newProduct = await lastValueFrom(this.apiService.post('/products', product));
+      const newProduct = await lastValueFrom(
+        this.apiService.post<Product>(this.buildUrl(), product),
+      );
 
       patchState(this.state, (state) => ({
         data: [...state.data, newProduct],
@@ -58,7 +62,7 @@ export class ProductService extends StateService<ProductState> {
     this.setIsLoading();
 
     try {
-      await lastValueFrom(this.apiService.post('/products', product));
+      await lastValueFrom(this.apiService.post<Product>(this.buildUrl(product.id), product));
 
       patchState(this.state, (state) => ({
         data: [...state.data.map((p) => (p.id === product.id ? product : p)), product],
@@ -66,6 +70,19 @@ export class ProductService extends StateService<ProductState> {
       this.setIsLoaded();
     } catch (error) {
       this.setHasError('Could not update product.');
+    }
+  }
+
+  async delete(id: number) {
+    this.setIsLoading();
+    try {
+      await lastValueFrom(this.apiService.delete(this.buildUrl(id)));
+      patchState(this.state, (state) => ({
+        data: state.data.filter((p) => p.id !== id),
+      }));
+      this.setIsLoaded();
+    } catch (e) {
+      this.setHasError('Delete failed');
     }
   }
 

@@ -4,26 +4,19 @@ import { Observable } from 'rxjs';
 
 @Service()
 export class ApiService {
-  // HTTP client used by all API methods.
-  private httpClient = inject(HttpClient);
-
-  // Default JSON content-type header.
-  private headers: HttpHeaders = new HttpHeaders().set(
-    'Content-Type',
-    'application/json; charset=utf-8',
-  );
+  /**
+   * HTTP client used by all API methods.
+   */
+  private readonly httpClient = inject(HttpClient);
 
   /**
-   * Builds headers from optional string list.
-   * Example headers param:
-   * ["Authorization: Bearer token123", "X-Tenant-Id: demo"]
+   * Internal helper to build headers from an optional string list.
+   * Transforms ["Key: Value"] into HttpHeaders object.
    */
   private buildHeaders(headers?: string[]): { headers: HttpHeaders } {
-    let httpHeaders: HttpHeaders;
-    if (!headers) {
-      httpHeaders = new HttpHeaders().set('Content-Type', 'application/json; charset=utf-8');
-    } else {
-      httpHeaders = new HttpHeaders();
+    let httpHeaders = new HttpHeaders().set('Content-Type', 'application/json; charset=utf-8');
+
+    if (headers) {
       headers.forEach((headerStr) => {
         const [name, ...rest] = headerStr.split(':');
         const value = rest.join(':').trim();
@@ -37,7 +30,8 @@ export class ApiService {
 
   /**
    * GET as Blob (file download).
-   * Example: getBlob("https//www.domain.com/apifiles/report.pdf", ["Authorization: Bearer token123"])
+   * @param url API endpoint
+   * @param headers Optional array of header strings
    */
   getBlob(url: string, headers?: string[]): Observable<Blob> {
     const options = {
@@ -49,41 +43,44 @@ export class ApiService {
 
   /**
    * GET JSON/resource data.
-   * Example: get("https//www.domain.com/apiusers", ["Authorization: Bearer token123"])
+   * @template T The expected return type (e.g. Product[])
    */
-  get(url: string, headers?: string[]): Observable<any> {
-    return this.httpClient.get(url, this.buildHeaders(headers));
+  get<T>(url: string, headers?: string[]): Observable<T> {
+    return this.httpClient.get<T>(url, this.buildHeaders(headers));
   }
 
   /**
    * POST create resource.
-   * Example: post("https//www.domain.com/apiusers", { name: "Ana" }, ["Authorization: Bearer token123"])
+   * @template T The expected return type of the created resource
    */
-  post(url: string, data: any, headers?: string[]): Observable<any> {
-    return this.httpClient.post(url, JSON.stringify(data), this.buildHeaders(headers));
+  post<T>(url: string, data: any, headers?: string[]): Observable<T> {
+    const body = typeof data === 'string' ? data : JSON.stringify(data);
+    return this.httpClient.post<T>(url, body, this.buildHeaders(headers));
   }
 
   /**
    * PUT replace resource.
-   * Example: put("https//www.domain.com/apiusers/42", { id: 42, name: "Ana" }, ["Authorization: Bearer token123"])
+   * @template T The expected return type
    */
-  put(url: string, data: any, headers?: string[]): Observable<any> {
-    return this.httpClient.put(url, JSON.stringify(data), this.buildHeaders(headers));
+  put<T>(url: string, data: any, headers?: string[]): Observable<T> {
+    const body = typeof data === 'string' ? data : JSON.stringify(data);
+    return this.httpClient.put<T>(url, body, this.buildHeaders(headers));
   }
 
   /**
    * PATCH partial update.
-   * Example: patch("https//www.domain.com/apiusers/42", { name: "Ana Updated" }, ["Authorization: Bearer token123"])
+   * @template T The expected return type
    */
-  patch(url: string, data: any, headers?: string[]): Observable<any> {
-    return this.httpClient.patch(url, JSON.stringify(data), this.buildHeaders(headers));
+  patch<T>(url: string, data: any, headers?: string[]): Observable<T> {
+    const body = typeof data === 'string' ? data : JSON.stringify(data);
+    return this.httpClient.patch<T>(url, body, this.buildHeaders(headers));
   }
 
   /**
    * DELETE resource.
-   * Example: delete("https//www.domain.com/apiusers/42", ["Authorization: Bearer token123"])
+   * @template T The expected return type (usually {} or the deleted object)
    */
-  delete(url: string, headers?: string[]): Observable<any> {
-    return this.httpClient.delete(url, this.buildHeaders(headers));
+  delete<T>(url: string, headers?: string[]): Observable<T> {
+    return this.httpClient.delete<T>(url, this.buildHeaders(headers));
   }
 }

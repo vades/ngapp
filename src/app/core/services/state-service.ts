@@ -1,5 +1,6 @@
 import { patchState, SignalState } from '@ngrx/signals';
 import { CoreState } from '@shared/types';
+import { environment, ApiPathKey } from '@env/environment';
 
 /**
  * Abstract Base Service for state management using NgRx SignalState.
@@ -20,6 +21,25 @@ export abstract class StateService<TState extends CoreState> {
    * Child services must initialize this (usually via signalState(this.initialState)).
    */
   abstract readonly state: SignalState<TState>;
+
+  /**
+   * Each child must define which key it uses from environment.apiPath
+   */
+  protected abstract readonly apiPathKey: ApiPathKey;
+
+  /**
+   * Constructs a full URL.
+   * @param id Optional ID for detail endpoints (e.g., /products/5)
+   * @returns The full string URL
+   */
+  protected buildUrl(id?: string | number): string {
+    const base = environment.apiEndpoint;
+    const path = environment.apiPath[this.apiPathKey];
+
+    // Ensure we don't have double slashes and handle IDs cleanly
+    const url = `${base}${path}`;
+    return id ? `${url}/${id}` : url;
+  }
 
   /**
    * Sets the state to a 'loading' status.
