@@ -30,7 +30,7 @@ export class ProductStore extends BaseStore<ProductState> {
     this.setIsLoading();
 
     try {
-      const products = await lastValueFrom(this.apiService.get<Product[]>(this.buildUrl()));
+      const products = await lastValueFrom(this.apiService.get<Product[]>('products'));
 
       // Patch both base and custom properties at once
       patchState(this.state, {
@@ -46,9 +46,7 @@ export class ProductStore extends BaseStore<ProductState> {
   async createProduct(product: NewProduct) {
     this.setIsLoading();
     try {
-      const newProduct = await lastValueFrom(
-        this.apiService.post<Product>(this.buildUrl(), product),
-      );
+      const newProduct = await lastValueFrom(this.apiService.post<Product>('products', product));
 
       patchState(this.state, (state) => ({
         data: [...state.data, newProduct],
@@ -77,7 +75,7 @@ export class ProductStore extends BaseStore<ProductState> {
   async delete(id: number) {
     this.setIsLoading();
     try {
-      await lastValueFrom(this.apiService.delete(this.buildUrl(id)));
+      await lastValueFrom(this.apiService.delete('products', id));
       patchState(this.state, (state) => ({
         data: state.data.filter((p) => p.id !== id),
       }));

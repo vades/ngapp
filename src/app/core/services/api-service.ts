@@ -1,13 +1,39 @@
 import { inject, Service } from '@angular/core';
 import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { Observable } from 'rxjs';
-
+import { environment, ApiPathKey } from '@env/environment';
 @Service()
 export class ApiService {
   /**
    * HTTP client used by all API methods.
    */
   private readonly httpClient = inject(HttpClient);
+
+  /**
+   * Internal URL Builder
+   * @param resource - The key from environment.apiPath or a raw string
+   * @param segment - Optional path extension (e.g., '1', '5/orders', 'category/electronics')
+   */
+  private buildUrl(resource: ApiPathKey | string, segment?: string | number): string {
+    // 1. Get base path from environment or use raw string
+    const path = (environment.apiPath as any)[resource] || resource;
+    const base = environment.apiEndpoint;
+
+    // 2. Combine base and path
+    let url = path.startsWith('http') ? path : `${base}${path}`;
+
+    // 3. Append segment if provided
+    if (segment !== undefined && segment !== null) {
+      // Ensure there is a slash between path and segment
+      const cleanPath = url.endsWith('/') ? url.slice(0, -1) : url;
+      const cleanSegment = String(segment).startsWith('/')
+        ? String(segment).slice(1)
+        : String(segment);
+      url = `${cleanPath}/${cleanSegment}`;
+    }
+
+    return url;
+  }
 
   /**
    * Internal helper to build headers from an optional string list.
@@ -45,42 +71,65 @@ export class ApiService {
    * GET JSON/resource data.
    * @template T The expected return type (e.g. Product[])
    */
-  get<T>(url: string, headers?: string[]): Observable<T> {
-    return this.httpClient.get<T>(url, this.buildHeaders(headers));
+  get<T>(
+    resource: ApiPathKey | string,
+    segment?: string | number,
+    headers?: string[],
+  ): Observable<T> {
+    return this.httpClient.get<T>(this.buildUrl(resource, segment), this.buildHeaders(headers));
   }
 
   /**
    * POST create resource.
    * @template T The expected return type of the created resource
    */
-  post<T>(url: string, data: any, headers?: string[]): Observable<T> {
-    const body = typeof data === 'string' ? data : JSON.stringify(data);
-    return this.httpClient.post<T>(url, body, this.buildHeaders(headers));
+  post<T>(resource: ApiPathKey | string, data: any, headers?: string[]): Observable<T> {
+    return this.httpClient.post<T>(this.buildUrl(resource), data, this.buildHeaders(headers));
   }
 
   /**
    * PUT replace resource.
    * @template T The expected return type
    */
-  put<T>(url: string, data: any, headers?: string[]): Observable<T> {
-    const body = typeof data === 'string' ? data : JSON.stringify(data);
-    return this.httpClient.put<T>(url, body, this.buildHeaders(headers));
+  put<T>(
+    resource: ApiPathKey | string,
+    segment: string | number,
+    data: any,
+    headers?: string[],
+  ): Observable<T> {
+    return this.httpClient.put<T>(
+      this.buildUrl(resource, segment),
+      data,
+      this.buildHeaders(headers),
+    );
   }
 
   /**
    * PATCH partial update.
    * @template T The expected return type
    */
-  patch<T>(url: string, data: any, headers?: string[]): Observable<T> {
-    const body = typeof data === 'string' ? data : JSON.stringify(data);
-    return this.httpClient.patch<T>(url, body, this.buildHeaders(headers));
+  patch<T>(
+    resource: ApiPathKey | string,
+    segment: string | number,
+    data: any,
+    headers?: string[],
+  ): Observable<T> {
+    return this.httpClient.put<T>(
+      this.buildUrl(resource, segment),
+      data,
+      this.buildHeaders(headers),
+    );
   }
 
   /**
    * DELETE resource.
    * @template T The expected return type (usually {} or the deleted object)
    */
-  delete<T>(url: string, headers?: string[]): Observable<T> {
-    return this.httpClient.delete<T>(url, this.buildHeaders(headers));
+  delete<T>(
+    resource: ApiPathKey | string,
+    segment: string | number,
+    headers?: string[],
+  ): Observable<T> {
+    return this.httpClient.delete<T>(this.buildUrl(resource, segment), this.buildHeaders(headers));
   }
 }
