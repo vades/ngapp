@@ -16,5 +16,9 @@ export class ProductListView implements OnInit {
   ngOnInit(): void {
     // 1. Fetch data
     this.store.loadAll();
+    // 2. Clean up state when user leaves the component
+    this.destroyRef.onDestroy(() => {
+      this.store.reset();
+    });
   }
 }

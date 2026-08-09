@@ -50,7 +50,7 @@ export abstract class BaseStore<TState extends CoreState> {
     patchState(this.state, {
       isLoading: true,
       hasError: null,
-      //isLoaded: false,
+      isLoaded: false,
     } as Partial<TState>);
   }
 
