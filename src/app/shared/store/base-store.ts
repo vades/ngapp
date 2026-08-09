@@ -1,5 +1,5 @@
 import { patchState, SignalState } from '@ngrx/signals';
-import { CoreState } from '@shared/types';
+import { CoreState } from '@shared/models';
 import { environment, ApiPathKey } from '@env/environment';
 
 /**
@@ -9,7 +9,7 @@ import { environment, ApiPathKey } from '@env/environment';
  *
  * @template TState The type of the state, which must extend CoreState.
  */
-export abstract class StateService<TState extends CoreState> {
+export abstract class BaseStore<TState extends CoreState> {
   /**
    * The blueprint for the initial state.
    * Must be implemented by child services to define default values for resetting.

@@ -1,15 +1,16 @@
 import { inject, Service } from '@angular/core';
 import { signalState, patchState } from '@ngrx/signals';
-import { NewProduct, Product } from '../types/product-type';
-import { AppState } from '@shared/types';
-import { ApiService, StateService } from '@core/services';
+import { NewProduct, Product } from '../models';
+import { AppState } from '@shared/models';
+import { ApiService } from '@core/services';
+import { BaseStore } from '@shared/store';
 import { lastValueFrom } from 'rxjs';
 
 type ProductExtra = { searchTerm: string; selectedId: number | null };
 type ProductState = AppState<Product, ProductExtra>;
 
 @Service()
-export class ProductService extends StateService<ProductState> {
+export class ProductStore extends BaseStore<ProductState> {
   private apiService = inject(ApiService);
 
   protected readonly apiPathKey = 'products';
