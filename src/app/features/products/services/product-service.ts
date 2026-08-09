@@ -1,6 +1,6 @@
 import { inject, Service } from '@angular/core';
 import { signalState, patchState } from '@ngrx/signals';
-import { Product } from '../types/product-type';
+import { NewProduct, Product } from '../types/product-type';
 import { AppState } from '@shared/types';
 import { ApiService, StateService } from '@core/services';
 import { lastValueFrom } from 'rxjs';
@@ -40,7 +40,7 @@ export class ProductService extends StateService<ProductState> {
     }
   }
 
-  async createProduct(product: Omit<Product, 'id'>) {
+  async createProduct(product: NewProduct) {
     this.setIsLoading();
     try {
       const newProduct = await lastValueFrom(this.apiService.post('/products', product));

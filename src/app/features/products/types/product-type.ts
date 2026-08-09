@@ -1,16 +1,10 @@
-import { AppState } from '@shared/types';
-
-//export type ProductState = AppState;
-
 export type Product = {
   id: number;
-  supplierId: number;
-  categoryId: number;
-  quantityPerUnit: string;
-  unitPrice: number;
-  unitsInStock: number;
-  unitsOnOrder: number;
-  reorderLevel: number;
-  discontinued: boolean;
+  price: number;
   name: string;
+  createdAt: string;
+  updatedAt: string;
 };
+
+// Create a reusable type for POST payloads
+export type NewProduct = Omit<Product, 'id' | 'createdAt' | 'updatedAt'>;
