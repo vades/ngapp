@@ -1,1 +1,141 @@
-<p>product-list-view works!</p>
+<!-- product.component.html -->
+<div class="p-8 max-w-7xl mx-auto">
+  <!-- Header Section -->
+  <header class="flex justify-between items-center mb-8">
+    <div>
+      <h1 class="text-3xl font-extrabold text-gray-900 tracking-tight">Product Inventory</h1>
+      <p class="text-gray-500 text-sm mt-1">Manage your catalog items and pricing.</p>
+    </div>
+
+    <button
+      (click)="store.loadAll()"
+      [disabled]="store.state.isLoading()"
+      class="inline-flex items-center px-4 py-2 bg-indigo-600 hover:bg-indigo-700 disabled:bg-indigo-300 text-white text-sm font-semibold rounded-lg shadow-sm transition-all"
+    >
+      @if (store.state.isLoading()) {
+        <svg class="animate-spin -ml-1 mr-2 h-4 w-4 text-white" fill="none" viewBox="0 0 24 24">
+          <circle
+            class="opacity-25"
+            cx="12"
+            cy="12"
+            r="10"
+            stroke="currentColor"
+            stroke-width="4"
+          ></circle>
+          <path
+            class="opacity-75"
+            fill="currentColor"
+            d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"
+          ></path>
+        </svg>
+      }
+      Refresh Data
+    </button>
+  </header>
+
+  <!-- Error Alert -->
+  @if (store.state.hasError()) {
+    <div
+      class="mb-6 p-4 bg-red-50 border-l-4 border-red-500 rounded-md flex justify-between items-center"
+    >
+      <div class="flex items-center">
+        <span class="text-red-700 font-medium">⚠️ {{ store.state.hasError() }}</span>
+      </div>
+      <button (click)="store.loadAll()" class="text-red-700 font-bold hover:underline text-sm">
+        Retry
+      </button>
+    </div>
+  }
+
+  <!-- Main Table Container -->
+  <div class="relative overflow-hidden bg-white border border-gray-200 rounded-xl shadow-sm">
+    <!-- Inline Loading Shimmer (Top bar) -->
+    @if (store.state.isLoading()) {
+      <div class="absolute top-0 left-0 w-full h-1 bg-indigo-100 overflow-hidden">
+        <div
+          class="w-full h-full bg-indigo-600 origin-left animate-[shimmer_1.5s_infinite_linear]"
+        ></div>
+      </div>
+    }
+
+    <table class="min-w-full divide-y divide-gray-200">
+      <thead class="bg-gray-50">
+        <tr>
+          <th
+            class="px-6 py-4 text-left text-xs font-semibold text-gray-500 uppercase tracking-wider"
+          >
+            Product Info
+          </th>
+          <th
+            class="px-6 py-4 text-left text-xs font-semibold text-gray-500 uppercase tracking-wider"
+          >
+            Price
+          </th>
+          <th
+            class="px-6 py-4 text-left text-xs font-semibold text-gray-500 uppercase tracking-wider"
+          >
+            Created
+          </th>
+          <th
+            class="px-6 py-4 text-left text-xs font-semibold text-gray-500 uppercase tracking-wider"
+          >
+            Last Sync
+          </th>
+          <th
+            class="px-6 py-4 text-right text-xs font-semibold text-gray-500 uppercase tracking-wider"
+          >
+            Actions
+          </th>
+        </tr>
+      </thead>
+      <tbody class="divide-y divide-gray-200 bg-white">
+        @for (product of store.state.data(); track product.id) {
+          <tr class="hover:bg-gray-50 transition-colors group">
+            <td class="px-6 py-4 whitespace-nowrap">
+              <div class="text-sm font-bold text-gray-900">{{ product.name }}</div>
+              <div class="text-xs text-gray-400">ID: #{{ product.id }}</div>
+            </td>
+            <td class="px-6 py-4 whitespace-nowrap">
+              <span class="px-2 py-1 text-sm font-medium text-green-700 bg-green-50 rounded-md">
+                {{ product.price | currency }}
+              </span>
+            </td>
+            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
+              {{ product.createdAt | date: 'mediumDate' }}
+            </td>
+            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
+              {{ product.updatedAt | date: 'shortTime' }}
+            </td>
+            <td class="px-6 py-4 whitespace-nowrap text-right text-sm">
+              <button
+                class="text-red-600 hover:text-red-900 font-medium transition-opacity opacity-0 group-hover:opacity-100"
+              >
+                Delete
+              </button>
+            </td>
+          </tr>
+        } @empty {
+          @if (!store.state.isLoading()) {
+            <tr>
+              <td colspan="5" class="px-6 py-20 text-center text-gray-400">
+                <div class="flex flex-col items-center">
+                  <svg
+                    class="h-12 w-12 mb-4 opacity-20"
+                    fill="none"
+                    stroke="currentColor"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      d="M20 13V6a2 2 0 00-2-2H6a2 2 0 00-2 2v7m16 0v5a2 2 0 01-2 2H6a2 2 0 01-2-2v-5m16 0h-2.586a1 1 0 00-.707.293l-2.414 2.414a1 1 0 01-.707.293h-3.172a1 1 0 01-.707-.293l-2.414-2.414A1 1 0 006.586 13H4"
+                    ></path>
+                  </svg>
+                  <p>No products available.</p>
+                </div>
+              </td>
+            </tr>
+          }
+        }
+      </tbody>
+    </table>
+  </div>
+</div>
