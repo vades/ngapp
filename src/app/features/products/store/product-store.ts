@@ -49,7 +49,7 @@ export class ProductStore extends BaseStore<ProductState> {
     }
   }
 
-  async loadById(id: number) {
+  async loadById(id: string) {
     this.setIsLoading();
 
     try {
@@ -97,11 +97,11 @@ export class ProductStore extends BaseStore<ProductState> {
     }
   }
 
-  async update(product: Product) {
+  async update(id: string, product: Product) {
     this.setIsLoading();
 
     try {
-      await lastValueFrom(this.apiService.post<Product>(this.buildUrl(product.id), product));
+      await lastValueFrom(this.apiService.put<Product>('products', id, product));
 
       patchState(this.state, (state) => ({
         data: [...state.data.map((p) => (p.id === product.id ? product : p)), product],

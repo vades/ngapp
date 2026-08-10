@@ -1,0 +1,31 @@
+<h2>product-form-view works!</h2>
+<div class="form-container">
+  <h2>Login with Signals</h2>
+
+  <form (submit)="onSubmit($event)">
+    <div class="field">
+      <label>Name:</label>
+      <input
+        class="border"
+        type="text"
+        [formField]="productForm.name"
+        placeholder="Enter product name"
+      />
+    </div>
+
+    <div class="field">
+      <label>Price:</label>
+      <input class="border" type="number" [formField]="productForm.price" />
+    </div>
+
+    <button class="border" type="submit">Create</button>
+    <button class="border" type="button" (click)="resetForm()">Reset</button>
+  </form>
+
+  <hr />
+
+  <div class="debug-panel">
+    <p><strong>Live Data Model:</strong> {{ productModel() | json }}</p>
+    <p><strong>Name Length:</strong> {{ productForm.name().value().length }}</p>
+  </div>
+</div>

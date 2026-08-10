@@ -17,7 +17,7 @@
     {
       "id": 3,
       "name": "4K Ultra HD Monitor",
-      "price": 349.0,
+      "price": 349,
       "createdAt": "2024-01-15T11:45:00.000Z",
       "updatedAt": "2024-01-15T11:45:00.000Z"
     },
@@ -31,7 +31,7 @@
     {
       "id": 5,
       "name": "USB-C Multiport Hub",
-      "price": 45.0,
+      "price": 45,
       "createdAt": "2024-02-01T10:00:00.000Z",
       "updatedAt": "2024-02-05T12:00:00.000Z"
     },
@@ -45,7 +45,7 @@
     {
       "id": 7,
       "name": "Ergonomic Office Chair",
-      "price": 289.0,
+      "price": 289,
       "createdAt": "2024-02-05T09:00:00.000Z",
       "updatedAt": "2024-05-12T11:00:00.000Z"
     },
@@ -80,7 +80,7 @@
     {
       "id": 12,
       "name": "Electric Standing Desk",
-      "price": 450.0,
+      "price": 450,
       "createdAt": "2024-02-18T08:00:00.000Z",
       "updatedAt": "2024-05-20T09:15:00.000Z"
     },
@@ -94,7 +94,7 @@
     {
       "id": 14,
       "name": "Graphic Drawing Tablet",
-      "price": 159.0,
+      "price": 159,
       "createdAt": "2024-02-22T14:00:00.000Z",
       "updatedAt": "2024-02-22T14:00:00.000Z"
     },
@@ -115,7 +115,7 @@
     {
       "id": 17,
       "name": "LED Desk Lamp with USB",
-      "price": 39.0,
+      "price": 39,
       "createdAt": "2024-03-05T12:00:00.000Z",
       "updatedAt": "2024-03-05T12:00:00.000Z"
     },
@@ -128,17 +128,22 @@
     },
     {
       "id": 19,
-      "name": "Vertical Ergonomic Mouse",
-      "price": 49.5,
+      "name": "1 Vertical Ergonomic Mouse",
+      "price": 52,
       "createdAt": "2024-03-10T11:40:00.000Z",
       "updatedAt": "2024-04-01T13:00:00.000Z"
     },
     {
       "id": 20,
       "name": "Smart Fitness Tracker",
-      "price": 135.0,
+      "price": 135,
       "createdAt": "2024-03-12T15:00:00.000Z",
       "updatedAt": "2024-05-30T10:45:00.000Z"
+    },
+    {
+      "name": "This is new product 2",
+      "price": 3,
+      "id": 21
     }
   ]
 }

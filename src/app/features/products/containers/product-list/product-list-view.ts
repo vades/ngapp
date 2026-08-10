@@ -1,10 +1,11 @@
 import { Component, DestroyRef, inject, OnInit } from '@angular/core';
 import { ProductStore } from '@features/products/store';
 import { CurrencyPipe, DatePipe, JsonPipe } from '@angular/common';
+import { RouterLink } from '@angular/router';
 
 @Component({
   selector: 'app-product-list-view',
-  imports: [CurrencyPipe, DatePipe, JsonPipe],
+  imports: [CurrencyPipe, DatePipe, JsonPipe, RouterLink],
   templateUrl: './product-list-view.html',
   styles: ``,
 })

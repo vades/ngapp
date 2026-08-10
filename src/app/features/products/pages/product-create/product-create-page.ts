@@ -1,9 +1,9 @@
 import { Component } from '@angular/core';
-import { ProductFormView } from '@features/products/containers/product-form/product-form-view';
+import { ProductCreateContainer } from '../../containers/product-create/product-create-container';
 
 @Component({
   selector: 'app-product-create-page',
-  imports: [ProductFormView],
+  imports: [ProductCreateContainer],
   templateUrl: './product-create-page.html',
   styles: ``,
 })

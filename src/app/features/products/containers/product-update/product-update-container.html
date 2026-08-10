@@ -1,0 +1,20 @@
+<h2>Updating Product #{{ id() }}</h2>
+<h2>product-update-container works! {{ id() }}</h2>
+<pre
+  >{{
+    initialProduct()
+      ? 'id=' +
+        initialProduct()!.id +
+        ', name=' +
+        initialProduct()!.name +
+        ', price=' +
+        initialProduct()!.price
+      : 'No product loaded yet'
+  }}
+</pre>
+
+@if (initialProduct(); as product) {
+  <app-product-form-view [initialProduct]="product" (submitted)="onProductSave($event)" />
+} @else {
+  <p>Loading product...</p>
+}
