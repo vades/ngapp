@@ -4,6 +4,6 @@ export const PROUCTS_ROUTES: Routes = [
   {
     path: '',
     loadComponent: () =>
-      import('./views/product-list/product-list-page').then((m) => m.ProductListPage),
+      import('./pages/product-list/product-list-page').then((m) => m.ProductListPage),
   },
 ];

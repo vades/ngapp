@@ -1,5 +1,5 @@
 import { Component } from '@angular/core';
-import { ProductListView } from './product-list-view/product-list-view';
+import { ProductListView } from '../../containers/product-list/product-list-view';
 
 @Component({
   selector: 'app-product-list-page',
